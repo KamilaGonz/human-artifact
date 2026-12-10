@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Makes Creativity Human?</title>
+
+<style>
+:root {
+  --ink: #242321;
+  --muted: #706e69;
+  --paper: #f7f5f0;
+  --card: #fffefa;
+  --line: #e6e1d8;
+  --accent: #9a654c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  padding: 22px 7vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: .82rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.tag {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+main {
+  width: min(920px, 90%);
+  margin: 62px auto 80px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 7vw, 4.8rem);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -.04em;
+  margin: 14px 0 18px;
+}
+
+.intro {
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 660px;
+}
+
+.question {
+  margin: 36px 0 28px;
+  padding: 20px 24px;
+  border-left: 3px solid var(--accent);
+  background: #efebe3;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin: 48px 0 16px;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.samples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.sample {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sample-label {
+  font-size: .75rem;
+  color: var(--accent);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.sample h3 {
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin: 16px 0 10px;
+}
+
+.sample p {
+  color: #55524d;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button {
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 11px 18px;
+  background: var(--ink);
+  color: white;
+  cursor: pointer;
+  font-size: .92rem;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+button:hover {
+  opacity: .82;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #c99c82;
+  outline-offset: 3px;
+}
+
+.choice {
+  margin-top: auto;
+  padding-top: 22px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.choice button {
+  flex: 1;
+}
+
+.result,
+.reflection {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.result[hidden],
+.reflection[hidden] {
+  display: none;
+}
+
+.result h3,
+.reflection h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin: 0 0 8px;
+}
+
+.result p {
+  margin: 8px 0;
+  color: #55524d;
+}
+
+.reveal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.reveal-item {
+  background: #f2efe8;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.reveal-item strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.reflection {
+  margin-top: 40px;
+}
+
+.reflection p {
+  color: var(--muted);
+}
+
+textarea {
+  width: 100%;
+  min-height: 105px;
+  resize: vertical;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  font: inherit;
+}
+
+.saved {
+  color: #47734e;
+  font-size: .9rem;
+  margin-left: 8px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 7vw;
+  color: var(--muted);
+  font-size: .82rem;
+  text-align: center;
+}
+
+@media(max-width:650px) {
+  header {
+    padding: 18px 5vw;
+  }
+
+  main {
+    margin-top: 42px;
+  }
+
+  .samples,
+  .reveal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .sample {
+    min-height: 220px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">The Human Experience</div>
+  <div class="tag">A creative experiment</div>
+</header>
+
+<main>
+
+  <div class="eyebrow">
+    Human Creativity × Artificial Intelligence
+  </div>
+
+  <h1>What makes<br>creativity human?</h1>
+
+  <p class="intro">
+    We often judge creative work by how it makes us feel.
+    But does knowing who—or what—created it change the way we see it?
+  </p>
+
+  <div class="question">
+    If two pieces of work make you feel something,
+    does it matter whether they came from a person or an AI?
+  </div>
+
+  <div class="section-head">
+    <h2>01 / Make a choice</h2>
+    <div class="hint">
+      Read both pieces before revealing their origins.
+    </div>
+  </div>
+
+  <div class="samples">
+
+    <article class="sample">
+      <div class="sample-label">Sample A</div>
+
+      <h3>After the Rain</h3>
+
+      <p>
+        The street holds little mirrors<br>
+        where the evening rain has stayed.<br>
+        A window glows above the sidewalk,<br>
+        and someone is still awake.<br>
+        For a moment, the whole city<br>
+        seems to be taking a breath.
+      </p>
+
+      <div class="choice">
+        <button class="secondary" onclick="choose('A')">
+          I connect more with A
+        </button>
+      </div>
+    </article>
+
+    <article class="sample">
+      <div class="sample-label">Sample B</div>
+
+      <h3>City in the Rain</h3>
+
+      <p>
+        Rain turns the pavement into glass,<br>
+        catching the lights as people pass.<br>
+        Behind each window, stories unfold,<br>
+        small moments of warmth against the cold.<br>
+        The city slows, the noise grows thin,<br>
+        and a quieter world begins.
+      </p>
+
+      <div class="choice">
+        <button class="secondary" onclick="choose('B')">
+          I connect more with B
+        </button>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="actions">
+    <button onclick="reveal()">
+      Reveal who created them
+    </button>
+
+    <button class="secondary" onclick="resetAll()">
+      Start again
+    </button>
+  </div>
+
+  <section class="result" id="result" hidden>
+
+    <h3>Does knowing change anything?</h3>
+
+    <p>Here is how these examples were created:</p>
+
+    <div class="reveal-grid">
+
+      <div class="reveal-item">
+        <strong>Sample A</strong>
+        Human-created example — replace this sample with your own original writing before presenting the project.
+      </div>
+
+      <div class="reveal-item">
+        <strong>Sample B</strong>
+        AI-generated example.
+      </div>
+
+    </div>
+
+    <p id="choiceFeedback"></p>
+
+    <p>
+      Your first reaction is not right or wrong.
+      The interesting part is whether the creator's identity
+      changes what you value.
+    </p>
+
+  </section>
+
+  <section class="reflection" id="reflection" hidden>
+
+    <div class="eyebrow">02 / Reflect</div>
+
+    <h3>Think about your reaction.</h3>
+
+    <p>
+      There are no correct answers.
+      Take a moment to consider:
+    </p>
+
+    <ul>
+      <li>Did knowing the creator change how you felt about either piece?</li>
+      <li>Does the effort or intention behind creative work matter to you?</li>
+      <li>Can something made by AI still feel meaningful?</li>
+    </ul>
+
+    <label for="thought">
+      <strong>What do you think makes creative work meaningful?</strong>
+    </label>
+
+    <textarea
+      id="thought"
+      placeholder="Write your thoughts here..."
+    ></textarea>
+
+    <div class="actions">
+      <button onclick="saveReflection()">
+        Save my reflection on this page
+      </button>
+
+      <span class="saved" id="saved"></span>
+    </div>
+
+    <p class="hint">
+      Your response stays in this page during this visit;
+      it is not sent anywhere.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  A project about creativity, authorship, and the changing human experience.
+</footer>
+
+<script>
+
+let selected = null;
+
+function choose(letter) {
+
+  selected = letter;
+
+  document.querySelectorAll('.choice button').forEach(b => {
+    b.textContent = b.textContent.replace(' ✓', '');
+    b.classList.add('secondary');
+  });
+
+  const buttons = document.querySelectorAll('.choice button');
+  const index = letter === 'A' ? 0 : 1;
+
+  buttons[index].textContent += ' ✓';
+  buttons[index].classList.remove('secondary');
+
+  document.getElementById('choiceFeedback').textContent =
+    'You connected more with Sample ' + letter +
+    ' before learning how either piece was made.';
+
+}
+
+function reveal() {
+
+  document.getElementById('result').hidden = false;
+  document.getElementById('reflection').hidden = false;
+
+  if (!selected) {
+    document.getElementById('choiceFeedback').textContent =
+      'You did not select a favorite, and that is okay. ' +
+      'Consider what stood out to you in each piece.';
+  }
+
+  document.getElementById('result').scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  });
+
+}
+
+function resetAll() {
+
+  selected = null;
+
+  document.getElementById('result').hidden = true;
+  document.getElementById('reflection').hidden = true;
+  document.getElementById('thought').value = '';
+  document.getElementById('saved').textContent = '';
+
+  document.querySelectorAll('.choice button').forEach((b, i) => {
+
+    b.textContent = i === 0
+      ? 'I connect more with A'
+      : 'I connect more with B';
+
+    b.classList.add('secondary');
+
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+function saveReflection() {
+
+  const text = document.getElementById('thought').value.trim();
+
+  document.getElementById('saved').textContent =
+    text
+      ? 'Reflection saved for this visit.'
+      : 'Write a thought first.';
+
+}
+
+</script>
+
+</body>
+</html>
